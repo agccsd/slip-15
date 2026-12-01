@@ -1,0 +1,96 @@
+SLIP 15
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+================================================================================
+Create react application to create a simple counter using actions and reducers.
+
+File Name:
+App.jsx
+
+Program:
+import React, { useReducer } from "react";
+
+// Initial state
+const initialState = { count: 0 };
+
+// Reducer function handling dispatched actions
+function counterReducer(state, action) {
+  switch (action.type) {
+    case "INCREMENT":
+      return { count: state.count + 1 };
+    case "DECREMENT":
+      return { count: state.count - 1 };
+    case "RESET":
+      return { count: 0 };
+    default:
+      return state;
+  }
+}
+
+function App() {
+  const [state, dispatch] = useReducer(counterReducer, initialState);
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>Counter Using Actions & Reducer</h2>
+      <h1>Count: {state.count}</h1>
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>Increment</button>{" "}
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>Decrement</button>{" "}
+      <button onClick={() => dispatch({ type: "RESET" })}>Reset</button>
+    </div>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================================================
+Original Question:
+Write a Python program to implement the K-Nearest Neighbors ML algorithm to build a prediction model. (Use Iris Dataset / Salary dataset)
+
+Required Libraries:
+pip install scikit-learn
+
+Required Dataset:
+Built-in Iris dataset from scikit-learn (sklearn.datasets.load_iris). No external CSV file is required.
+
+Program:
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Load Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Split dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Initialize and train K-Nearest Neighbors classifier (k=5)
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+
+# Evaluate model accuracy
+y_pred = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, y_pred) * 100:.2f}%")
+
+# Predict class for a new flower sample
+flower = [[5.1, 3.5, 1.4, 0.2]]
+result = model.predict(flower)
+print("Predicted Flower:", iris.target_names[result[0]])
+
+How to Run:
+1. Save the code as slip15_q2.py
+2. Install libraries: pip install scikit-learn
+3. Run the script: python slip15_q2.py
